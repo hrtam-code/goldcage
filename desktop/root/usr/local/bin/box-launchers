@@ -60,6 +60,19 @@ Categories=Network;Office;
 EOF
 cp "$APPS/claude-duet.desktop" "$H/Desktop/"
 
+# 网络环境检测页（ipip.la 的 Claude 环境检测），用 Chrome 独立窗口打开，方便核对出口 IP / 时区 / WebRTC 泄漏
+cat > "$APPS/claude-env-check.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Claude 环境检测
+Comment=Check Claude network environment (ipip.la)
+Exec=${BROWSER_BIN} ${CHROME_FLAGS} --app=https://ipip.la/claude.html
+Icon=web-browser
+Terminal=false
+Categories=Network;Utility;
+EOF
+cp "$APPS/claude-env-check.desktop" "$H/Desktop/"
+
 cat > "$APPS/claude-update.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
